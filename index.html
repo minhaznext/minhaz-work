@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter your Gmail Minhaz</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align:center; padding:40px; background:#f0f0f0; }
+    h1 { margin-bottom:20px; }
+    input { width:320px; padding:12px; font-size:16px; border-radius:6px; border:1px solid #ccc; }
+    button { padding:12px 20px; margin-left:10px; font-size:16px; cursor:pointer; border:none; border-radius:6px; background:#4CAF50; color:white; }
+    button:hover { background:#45a049; }
+    .results { margin-top:30px; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .result-item { background:#fff; padding:10px 15px; border-radius:6px; box-shadow:0 0 5px rgba(0,0,0,0.1); cursor:pointer; user-select:none; transition:0.2s; }
+    .result-item:hover { background:#e0e0ff; }
+  </style>
+</head>
+<body>
+
+<h1>Enter your Gmail Minhaz</h1>
+
+<input type="text" id="gmailInput" placeholder="Paste your Gmail here">
+<button onclick="generateVariations()">Generate</button>
+
+<div class="results" id="results"></div>
+
+<script>
+// Random uppercase/lowercase
+function randomCase(str){
+  let result="";
+  for(let i=0;i<str.length;i++){
+    result += Math.random()<0.5 ? str[i].toUpperCase() : str[i].toLowerCase();
+  }
+  return result;
+}
+
+// Insert random dots
+function insertDots(str){
+  let chars=str.split("");
+  for(let i=1;i<chars.length-1;i++){
+    if(Math.random()<0.3) chars[i]+=".";
+  }
+  return chars.join("");
+}
+
+// Validate Gmail
+function isValidGmail(email){
+  email = email.trim();
+  const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+  return gmailRegex.test(email);
+}
+
+// Generate variations
+function generateVariations(){
+  let input=document.getElementById("gmailInput").value.trim();
+  if(!input || !isValidGmail(input)){
+    alert("Enter a valid Gmail");
+    return;
+  }
+
+  let [local, domain] = input.split("@");
+
+  let results=document.getElementById("results");
+  results.innerHTML="";
+
+  const fixedString = ";Maryam14@@##;"; // Added string
+
+  for(let i=0;i<20;i++){ // generate 20 variations
+    let variant=randomCase(local);
+    variant=insertDots(variant);
+    let fullGmail=variant+"@"+domain + fixedString; // Add fixed string at the end
+
+    let div=document.createElement("div");
+    div.className="result-item";
+    div.innerText=fullGmail;
+
+    div.onclick=function(){
+      navigator.clipboard.writeText(fullGmail);
+      div.innerText="Copied ✔️ "+fullGmail;
+      setTimeout(()=>{div.innerText=fullGmail;},1000);
+    };
+
+    results.appendChild(div);
+  }
+}
+</script>
+
+</body>
+</html>
